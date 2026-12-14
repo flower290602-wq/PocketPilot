@@ -1,0 +1,42 @@
+name: Windows preview build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pocketpilot.py'
+      - 'make_cert.py'
+      - 'requirements.txt'
+      - 'web/**'
+      - '.github/workflows/windows-preview.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s tests -v
+      - name: Build visible console applications
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --console --name PocketPilot --add-data "web;web" pocketpilot.py
+          python -m PyInstaller --noconfirm --clean --onefile --console --name PocketPilot-Certificate make_cert.py
+      - name: Smoke check command-line startup
+        run: |
+          & .\dist\PocketPilot.exe --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\dist\PocketPilot-Certificate.exe --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Include documentation and checksums
+        run: |
+          Copy-Item README.md, LICENSE, SECURITY.md -Destination dist
+          Get-FileHash dist\*.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash)  $(Split-Path $_.Path -Leaf)" } | Set-Content dist\SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketPilot-Windows-unsigned-preview
+          path: dist/
+          if-no-files-found: error
