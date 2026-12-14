@@ -1,5 +1,11 @@
 # PocketPilot
 
+[![Tests](https://github.com/flower290602-wq/PocketPilot/actions/workflows/tests.yml/badge.svg)](https://github.com/flower290602-wq/PocketPilot/actions/workflows/tests.yml)
+
+[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Manual testing checklist](docs/TESTING.md) · [Open issues](https://github.com/flower290602-wq/PocketPilot/issues)
+
+**Project status:** unreleased v0.1.0 preview. Automated core checks have passed; physical Windows and mobile validation and user adoption are not yet established.
+
 An experimental, independently implemented, local-network remote desktop prototype for controlling your own Windows PC from a phone browser. No RustDesk source code is used. No cloud, account, or paid API is required.
 
 ## Features
