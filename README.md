@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/flower290602-wq/PocketPilot/actions/workflows/tests.yml/badge.svg)](https://github.com/flower290602-wq/PocketPilot/actions/workflows/tests.yml)
 
-[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Manual testing checklist](docs/TESTING.md) · [Open issues](https://github.com/flower290602-wq/PocketPilot/issues)
+[Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Manual testing checklist](docs/TESTING.md) · [Open issues](https://github.com/flower290602-wq/PocketPilot/issues) · [Tiếng Việt](README.vi.md)
 
 **Project status:** unreleased v0.1.0 preview. Automated core checks have passed; physical Windows and mobile validation and user adoption are not yet established.
 
